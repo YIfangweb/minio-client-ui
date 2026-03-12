@@ -1,0 +1,85 @@
+{
+  "name": "minio-client-ui",
+  "version": "1.0.0-test",
+  "author": "onewayx",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build && set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ && set ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ && electron-builder",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons-vue": "^7.0.1",
+    "ant-design-vue": "^4.2.6",
+    "dayjs": "^1.11.20",
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.8.3",
+    "vue": "^3.5.13",
+    "vue-i18n": "^9.14.4",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "electron": "^41.0.0",
+    "electron-builder": "^25.1.8",
+    "less": "^4.2.2",
+    "rimraf": "^6.0.1",
+    "typescript": "~5.7.2",
+    "vite": "^7.3.1",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "vue-tsc": "^2.2.4"
+  },
+  "build": {
+    "appId": "com.minio.clientui",
+    "productName": "MinIO Client UI",
+    "directories": {
+      "output": "release/${version}"
+    },
+    "files": [
+      "dist",
+      "dist-electron",
+      "!resources",
+      "!debug_output",
+      "!mds",
+      "!TODO_LIST.md",
+      "!src"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/fonts",
+        "to": "fonts",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/logo/logo.jpg",
+      "certificateSubjectName": "onewayx",
+      "verifyUpdateCodeSignature": false
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://bt.xcodey.cn/minio-client-ui/updates/"
+      }
+    ]
+  }
+}
