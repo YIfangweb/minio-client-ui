@@ -1,11 +1,11 @@
 {
   "name": "minio-client-ui",
-  "version": "1.0.0-test",
+  "version": "1.0.0",
   "author": "onewayx",
   "main": "dist-electron/main/index.js",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build && set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ && set ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ && electron-builder",
+    "build": "vue-tsc --noEmit && vite build && set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ && set ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ && electron-builder --publish always",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -71,9 +71,7 @@
           ]
         }
       ],
-      "icon": "resources/logo/logo.jpg",
-      "certificateSubjectName": "onewayx",
-      "verifyUpdateCodeSignature": false
+      "icon": "resources/logo/logo.jpg"
     },
     "publish": [
       {

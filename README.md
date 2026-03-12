@@ -73,7 +73,7 @@
 
 1. **克隆仓库**
    ```bash
-   git clone https://github.com/YIfangweb/minio-client-ui.git
+   git clone 
    cd minio-client-ui
    ```
 
@@ -139,10 +139,6 @@ minio-client-ui/
 3. **复制与分发**：复制、分发、转载本项目源代码或二进制文件（包括但不限于发布到其他平台、镜像站点或作为私有库）。
 
 任何违反上述条款的行为均构成侵权，作者保留追究法律责任的权利。
-
-## 📞 联系方式
-
-项目链接: [https://github.com/YIfangweb/minio-client-ui](https://github.com/YIfangweb/minio-client-ui)
 
 ---
 
